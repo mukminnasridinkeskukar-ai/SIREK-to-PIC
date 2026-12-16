@@ -10,12 +10,12 @@ kemudian lanjutkan ke bagian "Aktifkan GitHub Pages + domain kustom".
    - Jika belum ada: klik New repository -> Repository name: mukminnasridinkeskukar-ai.github.io
      -> pilih Public -> Create repository.
 3. Klik Add file -> Upload files.
-4. Ekstrak zip ini di komputer, lalu seret index.html, CNAME, README.md, dan
-   PANDUAN-DEPLOY.md ke area unggah.
+4. Ekstrak zip ini di komputer, lalu seret index.html, lowongan-tugsus-2027.html,
+   lowongan-blud-puskesmas.html, CNAME, README.md, dan PANDUAN-DEPLOY.md ke area unggah.
    - Catatan: file .nojekyll (berawalan titik) tidak bisa dipilih lewat dialog unggah
      web GitHub. File ini opsional untuk situs statis seperti ini, jadi boleh dilewati.
      Jika memakai git (Opsi B), .nojekyll otomatis ikut terunggah.
-5. Klik Commit changes, isi pesan commit, misal: "Pendaftaran lowongan via email & WhatsApp".
+5. Klik Commit changes, isi pesan commit, misal: "Dashboard 2 pilihan formasi: TUGSUS & BLUD".
 6. Tunggu 1-2 menit, lalu buka https://sirek.sdmkdinkeskukar.org
 
 ## Opsi B - Lewat git di komputer
@@ -24,7 +24,7 @@ Jalankan di folder hasil ekstrak zip ini:
 
     git init
     git add .
-    git commit -m "Pendaftaran lowongan via email & WhatsApp"
+    git commit -m "Dashboard 2 pilihan formasi: TUGSUS & BLUD"
     git branch -M main
     git remote add origin https://github.com/mukminnasridinkeskukar-ai/mukminnasridinkeskukar-ai.github.io.git
     git push -u origin main
@@ -58,20 +58,26 @@ Masalah push yang sering terjadi:
 
 ## Verifikasi akhir
 
-- Buka https://sirek.sdmkdinkeskukar.org -> bagian INFORMASI PENDAFTARAN LOWONGAN tampil.
-- Gulir ke bagian bawah: rekapitulasi formasi dan tabel rincian lowongan
-  (17 unit kerja, 35 kuota) tampil dengan rapi, termasuk saat dibuka lewat HP.
-- Gulir paling bawah: section Penugasan Khusus (Tugsus) Daerah Tahun 2027
-  tampil dengan kartu penempatan, tahapan seleksi, dan catatan pengumuman resmi.
+- Buka https://sirek.sdmkdinkeskukar.org -> dashboard utama tampil dengan
+  section "Pilih Dashboard Formasi Lowongan" berisi 2 kartu: Tugsus Daerah 2027
+  dan BLUD Puskesmas/RS.
+- Klik kartu TUGSUS -> terbuka lowongan-tugsus-2027.html: gambaran program 2027,
+  unit penempatan, tahapan seleksi, rekap 17 formasi (35 kuota), dan tabel rincian
+  17 unit kerja.
+- Klik kartu BLUD -> terbuka lowongan-blud-puskesmas.html: tabel formasi BLUD
+  (4 unit kerja, 8 kuota).
+- Dari dashboard TUGSUS/BLUD, tombol "Halaman Utama SIREK" kembali ke index.html;
+  tautan silang antar-dashboard juga tersedia di catatan bagian lowongan.
 - Klik KIRIM LAMARAN VIA EMAIL -> aplikasi email terbuka dengan tujuan
-  dinaskesehatan.kukar@gmail.com sudah terisi.
+  dinaskesehatan.kukar@gmail.com sudah terisi (sama di ketiga halaman).
 - Klik HUBUNGI VIA WHATSAPP -> WhatsApp terbuka ke 6282130275800.
-- Cek tampilan di HP: muncul bar tombol cepat Email/WhatsApp di bawah layar.
+- Cek tampilan di HP: 2 kartu pilihan tersusun vertikal dan muncul bar tombol
+  cepat Email/WhatsApp di bawah layar.
 
 ## Jika masih 404
 
 1. Pastikan repositori PUBLIK (GitHub Pages paket gratis hanya melayani repo publik).
-2. Pastikan index.html berada di ROOT repositori, bukan di dalam subfolder.
+2. Pastikan ketiga file HTML berada di ROOT repositori, bukan di dalam subfolder.
 3. Cek tab Actions di repositori untuk melihat status build Pages.
 4. Tunggu 1-5 menit, lalu muat ulang dengan Ctrl+F5 atau buka jendela incognito.
 5. Jika repositori sudah berisi file SIREK lain, cukup pastikan ada index.html di root;

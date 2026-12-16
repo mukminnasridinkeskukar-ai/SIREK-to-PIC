@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f766e">
+<meta name="description" content="Lowongan formasi BLUD Puskesmas/RS Kabupaten Kutai Kartanegara. Pendaftaran melalui email dinaskesehatan.kukar@gmail.com dan WhatsApp 082130275800 Dinas Kesehatan Kabupaten Kutai Kartanegara.">
+<title>Lowongan BLUD Puskesmas/RS — SIREK | Dinas Kesehatan Kabupaten Kutai Kartanegara</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230F766E'/%3E%3Cpath d='M12 6v12M6 12h12' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<!--
+======================================================================
+SIREK — Sistem Rekrutmen SDM Kesehatan
+Dinas Kesehatan Kabupaten Kutai Kartanegara
+----------------------------------------------------------------------
+HALAMAN  : Lowongan Formasi BLUD Puskesmas/RS (halaman TERPISAH)
+CATATAN  :
+  1) Halaman berdiri sendiri: 1 file HTML, seluruh CSS & JS inline.
+     Sejajar dengan halaman utama "Pendaftaran Lowongan" (index.html);
+     tombol di kedua halaman saling menautkan.
+  2) Isi: informasi pendaftaran, jalur email/WhatsApp, daftar formasi
+     BLUD Puskesmas/RS (4 unit kerja, 7 baris formasi, 8 kuota — sumber:
+     LOWONGAN UNTUK FORMASI BLUD PUSKESMAS.pdf), persyaratan dokumen,
+     dan tips pendaftaran.
+  3) MEKANISME PENDAFTARAN SAMA dengan halaman utama: kirim lamaran
+     langsung ke dinaskesehatan.kukar@gmail.com atau WhatsApp
+     082130275800 (format internasional 6282130275800). TIDAK melalui
+     formulir online.
+  4) Tidak menyentuh Supabase, data pelamar, autentikasi, akun,
+     dashboard, maupun fitur SIREK lainnya; TIDAK mengirim data ke
+     database mana pun.
+  5) Tombol "Halaman Utama SIREK" pada hero/footer mengembalikan ke
+     index.html. Untuk mengganti logo, cari komentar "LOGO RESMI".
+  6) Tautan silang ke dashboard Tugsus: catatan di bagian daftar
+     formasi mengarah ke lowongan-tugsus-2027.html (dashboard utama
+     menampilkan 2 pilihan formasi — TUGSUS dan BLUD — masing-masing
+     dengan dashboard terpisah).
+======================================================================
+-->
+<style>
+:root{
+  --teal-900:#0f3d3a;
+  --teal-800:#115e59;
+  --teal-700:#0f766e;
+  --teal-600:#0d9488;
+  --teal-100:#ccfbf1;
+  --teal-50:#effaf7;
+  --wa-green-dark:#128c7e;
+  --wa-green:#1faf58;
+  --ink:#152532;
+  --body:#3f5666;
+  --muted:#6b7f8d;
+  --line:#dfe9e7;
+  --bg:#f3f8f7;
+  --card:#ffffff;
+  --amber-bg:#fff8ea;
+  --amber-border:#f0d492;
+  --amber-ink:#8a5a12;
+  --blue-bg:#e8f4fd;
+  --blue-ink:#11607f;
+  --blue-border:#bcdff5;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(15,61,58,.05), 0 8px 24px -12px rgba(15,61,58,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  background:var(--bg);
+  color:var(--body);
+  line-height:1.65;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block}
+a{color:var(--teal-700)}
+::selection{background:var(--teal-100)}
+:focus-visible{outline:3px solid #14b8a6;outline-offset:2px;border-radius:6px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+/* ---------- Header ---------- */
+.site-header{background:#fff;border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-badge{
+  width:46px;height:46px;border-radius:12px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--teal-700),var(--teal-600));
+  display:flex;align-items:center;justify-content:center;color:#fff;
+}
+.brand-text strong{display:block;font-size:1.18rem;color:var(--ink);letter-spacing:.04em;line-height:1.25}
+.brand-text span{display:block;font-size:.78rem;color:var(--muted)}
+.header-gov{text-align:right;font-size:.8rem;color:var(--muted);line-height:1.45}
+.header-gov strong{display:block;color:var(--teal-800);font-size:.88rem}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:linear-gradient(135deg,var(--teal-900) 0%,var(--teal-800) 45%,var(--teal-600) 100%);
+  color:#fff;padding:54px 0 66px;position:relative;overflow:hidden;
+}
+.hero::before{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero::after{content:"";position:absolute;left:28%;bottom:-130px;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hero .wrap{position:relative;z-index:1}
+.hero-ribbons{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  color:#fff;padding:7px 14px;border-radius:999px;font-size:.85rem;font-weight:600;
+  text-decoration:none;word-break:break-all;
+}
+.chip:hover{background:rgba(255,255,255,.22)}
+.hero h1{
+  font-size:clamp(1.7rem,3.5vw,2.4rem);line-height:1.22;color:#fff;
+  max-width:680px;letter-spacing:-.01em;font-weight:800;
+}
+.hero p{margin-top:14px;max-width:680px;color:rgba(255,255,255,.88);font-size:1.02rem}
+.hero-actions{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.btn-hero{
+  display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--teal-800);
+  font-weight:700;padding:13px 22px;border-radius:12px;text-decoration:none;font-size:.95rem;
+  box-shadow:0 6px 18px -8px rgba(0,0,0,.45);transition:transform .15s ease;
+}
+.btn-hero:hover{transform:translateY(-2px)}
+
+/* ---------- Info card ---------- */
+main{padding:0 0 60px}
+.info-card{
+  background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal-600);
+  border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:26px 28px 22px;margin-top:-38px;position:relative;z-index:2;
+}
+.info-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.info-icon{
+  width:44px;height:44px;border-radius:11px;background:var(--teal-50);
+  border:1px solid var(--teal-100);color:var(--teal-700);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.info-head h2{font-size:1.06rem;color:var(--teal-800);letter-spacing:.05em}
+.info-card>p{margin-bottom:12px}
+.info-contact{
+  display:flex;flex-direction:column;gap:10px;margin:16px 0 14px;
+  padding:16px 18px;background:var(--teal-50);border:1px solid var(--teal-100);border-radius:12px;
+}
+.contact-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.contact-row .label{
+  font-size:.76rem;font-weight:800;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.08em;min-width:96px;
+}
+.contact-row a{font-weight:700;color:var(--teal-800);text-decoration:none;border-bottom:2px solid var(--teal-100);word-break:break-all}
+.contact-row a:hover{color:var(--teal-600);border-color:var(--teal-600)}
+.thanks{color:var(--muted);font-style:italic}
+
+/* ---------- Sections ---------- */
+.section{margin-top:46px;scroll-margin-top:24px}
+.kicker{
+  display:inline-flex;align-items:center;gap:9px;font-size:.78rem;font-weight:800;
+  letter-spacing:.14em;color:var(--teal-700);text-transform:uppercase;
+}
+.kicker::before{content:"";width:22px;height:3px;border-radius:2px;background:var(--teal-600)}
+.section-title{font-size:1.45rem;color:var(--ink);margin-top:8px;letter-spacing:-.01em;line-height:1.3}
+.section-sub{margin-top:8px;max-width:680px}
+
+/* ---------- CTA jalur pendaftaran ---------- */
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+.cta-item{display:flex;flex-direction:column;gap:10px;min-width:0}
+.cta-btn{
+  display:flex;align-items:center;gap:16px;padding:22px;border-radius:var(--radius);
+  color:#fff;text-decoration:none;box-shadow:var(--shadow);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.cta-btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px -12px rgba(15,61,58,.45)}
+.cta-btn:active{transform:translateY(-1px)}
+.cta-email{background:linear-gradient(135deg,var(--teal-800),var(--teal-600))}
+.cta-wa{background:linear-gradient(135deg,var(--wa-green-dark),var(--wa-green))}
+.cta-icon{
+  width:54px;height:54px;border-radius:14px;background:rgba(255,255,255,.18);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.cta-text{min-width:0}
+.cta-text strong{display:block;font-size:1.02rem;letter-spacing:.03em;line-height:1.35}
+.cta-text small{display:block;margin-top:4px;font-size:.9rem;opacity:.94;font-weight:600;word-break:break-all}
+.cta-arrow{margin-left:auto;opacity:.85;flex-shrink:0;transition:transform .18s ease}
+.cta-btn:hover .cta-arrow{transform:translateX(4px)}
+.copy-chip{
+  align-self:flex-start;display:inline-flex;align-items:center;gap:7px;
+  background:#fff;border:1px solid var(--line);color:var(--teal-800);
+  font-size:.8rem;font-weight:600;padding:7px 13px;border-radius:999px;
+  cursor:pointer;transition:background .15s ease, border-color .15s ease;font-family:inherit;
+}
+.copy-chip:hover{border-color:var(--teal-600);background:var(--teal-50)}
+.cta-note{margin-top:16px;font-size:.86rem;color:var(--muted)}
+.cta-note strong{color:var(--body)}
+
+/* ---------- Checklist persyaratan ---------- */
+.req-list{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.req-item{
+  display:flex;gap:16px;align-items:flex-start;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);
+}
+.req-num{
+  width:34px;height:34px;border-radius:10px;background:var(--teal-50);
+  border:1px solid var(--teal-100);color:var(--teal-700);font-weight:800;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.95rem;
+}
+.req-body{flex:1;min-width:0}
+.req-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.req-top strong{color:var(--ink);font-size:1rem;line-height:1.4}
+.badge{
+  font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--amber-ink);background:var(--amber-bg);border:1px solid var(--amber-border);
+  padding:3px 10px;border-radius:999px;white-space:nowrap;
+}
+.badge-blue{color:var(--blue-ink);background:var(--blue-bg);border-color:var(--blue-border)}
+.req-desc{margin-top:5px;font-size:.9rem;color:var(--muted)}
+.req-check{margin-left:auto;flex-shrink:0;color:var(--teal-600);align-self:center}
+
+/* ---------- Callout PENTING & tips ---------- */
+.callout{
+  display:flex;gap:14px;align-items:flex-start;background:var(--amber-bg);
+  border:1px solid var(--amber-border);border-left:5px solid #d97706;
+  border-radius:14px;padding:18px 20px;margin-top:26px;
+}
+.callout svg{color:#b45309;flex-shrink:0;margin-top:3px}
+.callout p{color:var(--amber-ink);font-size:.96rem}
+.callout strong{font-weight:800}
+.tips{
+  background:var(--teal-50);border:1px solid var(--teal-100);
+  border-radius:var(--radius);padding:22px 24px;margin-top:46px;
+}
+.tips h3{color:var(--teal-800);font-size:1.05rem;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.tips ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.tips li{display:flex;gap:10px;align-items:flex-start;font-size:.92rem}
+.tips li svg{color:var(--teal-600);flex-shrink:0;margin-top:4px}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--teal-900);color:rgba(255,255,255,.85);padding:38px 0 28px}
+.footer-inner{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.footer-brand{display:flex;gap:12px;align-items:center;min-width:0}
+.footer-brand .brand-badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+.footer-brand strong{color:#fff;display:block;font-size:1rem;line-height:1.35}
+.footer-brand span{font-size:.8rem;color:rgba(255,255,255,.65);display:block}
+.footer-contact{display:flex;flex-direction:column;gap:9px;font-size:.9rem}
+.footer-contact .f-label{font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.footer-contact a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:9px;font-weight:600;word-break:break-all}
+.footer-contact a:hover{text-decoration:underline}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.15);margin-top:26px;padding-top:16px;
+  font-size:.8rem;color:rgba(255,255,255,.6);text-align:center;
+}
+
+/* ---------- Tombol cepat di HP ---------- */
+.mobile-cta{display:none}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);
+  background:var(--ink);color:#fff;font-size:.85rem;font-weight:600;
+  padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;
+  transition:opacity .25s ease, transform .25s ease;z-index:60;
+  box-shadow:0 10px 24px -10px rgba(0,0,0,.5);max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Responsif ---------- */
+@media (max-width:860px){
+  .cta-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  body{padding-bottom:80px}
+  .hero{padding:42px 0 58px}
+  .info-card{margin-top:-30px;padding:20px 18px}
+  .mobile-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    display:flex;gap:10px;padding:10px 14px;
+    padding-bottom:calc(10px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.97);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border-top:1px solid var(--line);
+    box-shadow:0 -6px 20px -10px rgba(15,61,58,.28);
+  }
+  .mobile-cta a{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+    color:#fff;font-weight:700;font-size:.9rem;padding:12px 10px;
+    border-radius:12px;text-decoration:none;
+  }
+  .m-email{background:linear-gradient(135deg,var(--teal-800),var(--teal-600))}
+  .m-wa{background:linear-gradient(135deg,var(--wa-green-dark),var(--wa-green))}
+  .toast{bottom:92px}
+}
+@media (max-width:560px){
+  .header-gov{
+    width:100%;text-align:left;border-top:1px dashed var(--line);
+    padding-top:10px;margin-top:2px;
+  }
+  .section-title{font-size:1.28rem}
+  .cta-btn{padding:18px 16px;gap:12px}
+  .cta-icon{width:48px;height:48px}
+  .req-item{padding:16px 14px;gap:12px}
+  .req-check{display:none}
+}
+/* ---------- Formasi & Lowongan ---------- */
+.btn-hero-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);box-shadow:none}
+.btn-hero-ghost:hover{background:rgba(255,255,255,.22)}
+.formasi-summary{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stat-chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:.85rem;font-weight:600;color:var(--muted);box-shadow:var(--shadow)}
+.stat-chip strong{font-size:1.05rem;color:var(--teal-800);font-weight:800}
+.formasi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:18px}
+.formasi-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);display:flex;align-items:center;gap:14px}
+.f-name{font-weight:700;color:var(--ink);font-size:.93rem;line-height:1.45;flex:1;min-width:0}
+.kuota-badge{background:var(--teal-50);border:1px solid var(--teal-100);color:var(--teal-800);border-radius:12px;min-width:54px;text-align:center;padding:7px 8px;font-weight:800;font-size:1.1rem;flex-shrink:0;line-height:1.1}
+.kuota-badge small{display:block;font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.table-scroll{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-top:20px;-webkit-overflow-scrolling:touch}
+.lowongan-table{width:100%;border-collapse:collapse;min-width:640px;font-size:.92rem}
+.lowongan-table th{background:var(--teal-800);color:#fff;text-align:left;padding:13px 16px;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.lowongan-table thead th:first-child{border-top-left-radius:13px}
+.lowongan-table thead th:last-child{border-top-right-radius:13px}
+.lowongan-table td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
+.lowongan-table tr.grp td{border-top:2px solid var(--teal-100)}
+.lowongan-table tbody tr:first-child td{border-top:none}
+.lowongan-table .c-no{color:var(--muted);font-weight:700;white-space:nowrap}
+.lowongan-table .c-unit{font-weight:700;color:var(--ink)}
+.lowongan-table .c-edu{color:var(--muted);font-size:.88rem}
+.kuota-pill{display:inline-block;background:var(--teal-50);border:1px solid var(--teal-100);color:var(--teal-800);font-weight:800;border-radius:999px;padding:2px 13px;min-width:36px;text-align:center}
+.lowongan-note{margin-top:14px;font-size:.86rem;color:var(--muted)}
+.lowongan-note a{color:var(--teal-700);font-weight:700;text-decoration:none;border-bottom:2px solid var(--teal-100)}
+.lowongan-note a:hover{color:var(--teal-600)}
+@media (max-width:640px){
+  .lowongan-table{min-width:0}
+  .lowongan-table thead{display:none}
+  .lowongan-table,.lowongan-table tbody,.lowongan-table tr,.lowongan-table td{display:block}
+  .lowongan-table tr{padding:10px 14px;border-top:1px solid var(--line)}
+  .lowongan-table tr:first-child{border-top:none}
+  .lowongan-table td{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:3px 0;border-top:none;text-align:right}
+  .lowongan-table td::before{content:attr(data-label);font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);flex-shrink:0;text-align:left}
+  .lowongan-table td.c-no{display:none}
+}
+/* ---------- Tugsus Daerah 2027 ---------- */
+.tugsus-subhead{margin-top:30px;color:var(--ink);font-size:1.12rem;display:flex;align-items:center;gap:10px}
+.tugsus-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.tugsus-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:19px 21px;box-shadow:var(--shadow);min-width:0}
+.tugsus-card h3{display:flex;align-items:center;gap:10px;color:var(--teal-800);font-size:1rem;margin-bottom:11px}
+.tugsus-card h3 svg{color:var(--teal-600);flex-shrink:0}
+.tugsus-card ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.tugsus-card li{display:flex;gap:9px;align-items:flex-start;font-size:.9rem;line-height:1.55}
+.tugsus-card li svg{color:var(--teal-600);flex-shrink:0;margin-top:4px}
+.tugsus-card li strong{color:var(--ink);font-weight:700}
+.tugsus-note{margin-top:12px;font-size:.82rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.tugsus-steps{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-top:16px}
+.tugsus-steps li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px;box-shadow:var(--shadow)}
+.tugsus-steps strong{display:block;color:var(--ink);font-size:.95rem;line-height:1.35}
+.tugsus-steps p{margin-top:4px;font-size:.87rem;color:var(--muted)}
+.tugsus-steps p a{font-weight:700}
+.step-num{width:32px;height:32px;border-radius:10px;background:var(--teal-50);border:1px solid var(--teal-100);color:var(--teal-700);font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.95rem}
+.callout-blue{background:var(--blue-bg);border-color:var(--blue-border);border-left-color:#2b7fb8}
+.callout-blue svg{color:#2b7fb8}
+.callout-blue p{color:var(--blue-ink)}
+.callout-blue a{color:inherit;font-weight:700;text-decoration:none;border-bottom:2px solid rgba(17,96,127,.35)}
+.callout-blue a:hover{border-bottom-color:currentColor}
+@media (max-width:760px){
+  .tugsus-grid{grid-template-columns:1fr}
+}
+@media print{
+  .mobile-cta,.copy-chip,.hero-actions,.cta-arrow{display:none!important}
+  body{padding-bottom:0}
+  .toast{display:none}
+  .site-footer{background:#fff;color:#333}
+  .footer-contact a,.footer-brand strong{color:#115e59}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">
+        <!-- LOGO RESMI: ganti SVG placeholder di bawah ini dengan logo resmi SIREK / Dinas Kesehatan Kabupaten Kutai Kartanegara -->
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.2"/>
+          <path d="M12 7.4v9.2M7.4 12h9.2" stroke-width="2.4"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>SIREK</strong>
+        <span>Sistem Rekrutmen SDM Kesehatan</span>
+      </div>
+    </div>
+    <div class="header-gov">
+      <strong>Dinas Kesehatan Kabupaten Kutai Kartanegara</strong>
+      Jl. Tepian Sungai Mahakam, Tenggarong
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-ribbons">
+      <a class="chip" href="mailto:dinaskesehatan.kukar@gmail.com">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg>
+        dinaskesehatan.kukar@gmail.com
+      </a>
+      <a class="chip" href="https://wa.me/6282130275800" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        WhatsApp 082130275800
+      </a>
+    </div>
+    <h1>Lowongan Formasi BLUD Puskesmas/RS</h1>
+    <p>
+      Kabupaten Kutai Kartanegara &mdash; pendaftaran lowongan formasi BLUD Puskesmas/RS dilakukan
+      <strong>langsung melalui email atau WhatsApp resmi</strong> Dinas Kesehatan Kabupaten Kutai
+      Kartanegara, dengan <strong>mekanisme yang sama</strong> seperti halaman utama. Pendaftaran
+      tidak dilakukan melalui formulir online, sehingga silakan kirimkan lamaran Anda melalui salah
+      satu jalur resmi di bawah ini.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-hero" href="#cara-daftar">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        Lihat Cara Mendaftar
+      </a>
+      <a class="btn-hero btn-hero-ghost" href="#formasi-blud">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        Daftar Formasi BLUD
+      </a>
+      <a class="btn-hero btn-hero-ghost" href="#persyaratan">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        Persyaratan Dokumen
+      </a>
+      <a class="btn-hero btn-hero-ghost" href="index.html">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7 9 7"/><path d="M5 9.5V21h14V9.5"/></svg>
+        Halaman Utama SIREK
+      </a>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+<!-- ================= PESAN INFORMASI ================= -->
+  <section class="info-card" aria-labelledby="judul-informasi">
+    <div class="info-head">
+      <div class="info-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.8v.01"/></svg>
+      </div>
+      <h2 id="judul-informasi">INFORMASI PENDAFTARAN LOWONGAN</h2>
+    </div>
+    <p>
+      Pendaftaran lowongan SDM Kesehatan Kabupaten Kutai Kartanegara saat ini <strong>dialihkan melalui
+      email atau WhatsApp</strong> Dinas Kesehatan Kabupaten Kutai Kartanegara.
+    </p>
+    <p>
+      Pelamar diminta mengirimkan surat lamaran beserta seluruh dokumen persyaratan yang telah ditentukan.
+    </p>
+    <div class="info-contact">
+      <div class="contact-row">
+        <span class="label">Email</span>
+        <a href="mailto:dinaskesehatan.kukar@gmail.com">dinaskesehatan.kukar@gmail.com</a>
+      </div>
+      <div class="contact-row">
+        <span class="label">WhatsApp</span>
+        <a href="https://wa.me/6282130275800" target="_blank" rel="noopener">082130275800</a>
+      </div>
+    </div>
+    <p class="thanks">Terima kasih atas perhatian dan partisipasi Anda.</p>
+  </section>
+
+  <!-- ================= JALUR PENDAFTARAN ================= -->
+  <section class="section" id="cara-daftar" aria-labelledby="judul-cara">
+    <span class="kicker">Jalur Pendaftaran Resmi</span>
+    <h2 class="section-title" id="judul-cara">Kirim Lamaran Anda Melalui Salah Satu Jalur Berikut</h2>
+    <p class="section-sub">
+      Pilih salah satu tombol di bawah ini. Tombol akan langsung membuka aplikasi email atau WhatsApp
+      di perangkat Anda dengan tujuan sudah terisi otomatis.
+    </p>
+
+    <div class="cta-grid">
+      <!-- Jalur 1: EMAIL -->
+      <div class="cta-item">
+        <a class="cta-btn cta-email" href="mailto:dinaskesehatan.kukar@gmail.com?subject=Lamaran%20Lowongan%20SDM%20Kesehatan%20Kabupaten%20Kutai%20Kartanegara&amp;body=Kepada%20Yth.%20Dinas%20Kesehatan%20Kabupaten%20Kutai%20Kartanegara%2C%0D%0A%0D%0ADengan%20hormat%2C%20saya%20bermaksud%20mengajukan%20lamaran%20lowongan%20SDM%20Kesehatan%20Kabupaten%20Kutai%20Kartanegara.%20Bersama%20email%20ini%20saya%20lampirkan%20surat%20lamaran%20beserta%20seluruh%20dokumen%20persyaratan%20yang%20ditentukan.%0D%0A%0D%0ANama%20Lengkap%3A%20%0D%0APosisi%20yang%20Dilamar%3A%20%0D%0ANomor%20HP%20atau%20WhatsApp%3A%20%0D%0A%0D%0ATerima%20kasih.%0D%0A%0D%0AHormat%20saya%2C" aria-label="Kirim lamaran via email ke dinaskesehatan.kukar@gmail.com">
+          <span class="cta-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg>
+          </span>
+          <span class="cta-text">
+            <strong>KIRIM LAMARAN VIA EMAIL</strong>
+            <small>dinaskesehatan.kukar@gmail.com</small>
+          </span>
+          <span class="cta-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </span>
+        </a>
+        <button type="button" class="copy-chip" data-copy="dinaskesehatan.kukar@gmail.com">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          Salin alamat email
+        </button>
+      </div>
+
+      <!-- Jalur 2: WHATSAPP -->
+      <div class="cta-item">
+        <a class="cta-btn cta-wa" href="https://wa.me/6282130275800?text=Halo%2C%20saya%20ingin%20bertanya%20mengenai%20pendaftaran%20lowongan%20SDM%20Kesehatan%20Kabupaten%20Kutai%20Kartanegara." target="_blank" rel="noopener" aria-label="Hubungi via WhatsApp ke nomor 082130275800">
+          <span class="cta-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="27" height="27" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          </span>
+          <span class="cta-text">
+            <strong>HUBUNGI VIA WHATSAPP</strong>
+            <small>082130275800</small>
+          </span>
+          <span class="cta-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </span>
+        </a>
+        <button type="button" class="copy-chip" data-copy="082130275800">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          Salin nomor WhatsApp
+        </button>
+      </div>
+    </div>
+
+    <p class="cta-note">
+      Catatan: nomor WhatsApp menggunakan format internasional <strong>6282130275800</strong> agar tautan
+      terbuka langsung ke percakapan Dinas Kesehatan Kabupaten Kutai Kartanegara.
+    </p>
+  </section>
+
+    <!-- ================= FORMASI BLUD PUSKESMAS/RS ================= -->
+  <section class="section" id="formasi-blud" aria-labelledby="judul-blud">
+    <span class="kicker">Formasi BLUD Puskesmas/RS</span>
+    <h2 class="section-title" id="judul-blud">Daftar Lowongan Formasi BLUD Puskesmas/RS</h2>
+    <p class="section-sub">Daftar lengkap lowongan formasi BLUD Puskesmas/RS Kabupaten Kutai Kartanegara: unit kerja, formasi lowongan, pendidikan yang dipersyaratkan, dan jumlah kuota. Kuota menyatakan jumlah lowongan yang tersedia pada setiap formasi.</p>
+    <div class="formasi-summary">
+      <span class="stat-chip"><strong>4</strong>&nbsp;Unit Kerja</span>
+      <span class="stat-chip"><strong>7</strong>&nbsp;Baris Formasi</span>
+      <span class="stat-chip"><strong>8</strong>&nbsp;Kuota Lowongan</span>
+    </div>
+    <div class="table-scroll">
+      <table class="lowongan-table">
+        <thead>
+          <tr>
+            <th scope="col">No</th>
+            <th scope="col">Unit Kerja</th>
+            <th scope="col">Formasi Lowongan</th>
+            <th scope="col">Pendidikan</th>
+            <th scope="col">Kuota</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr class="grp">
+          <td class="c-no" data-label="No">1</td>
+          <td class="c-unit" data-label="Unit Kerja">UPTD Puskesmas Teluk Dalam</td>
+          <td data-label="Formasi Lowongan">Apoteker</td>
+          <td class="c-edu" data-label="Pendidikan">S-1 Farmasi + Profesi Apoteker</td>
+          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
+        </tr>
+        <tr>
+          <td class="c-no" data-label="No">2</td>
+          <td class="c-unit" data-label="Unit Kerja">UPTD Puskesmas Teluk Dalam</td>
+          <td data-label="Formasi Lowongan">Dokter Umum</td>
+          <td class="c-edu" data-label="Pendidikan">S-1 Kedokteran + Profesi Dokter</td>
+          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
+        </tr>
+        <tr>
+          <td class="c-no" data-label="No">3</td>
+          <td class="c-unit" data-label="Unit Kerja">UPTD Puskesmas Teluk Dalam</td>
+          <td data-label="Formasi Lowongan">Dokter Gigi</td>
+          <td class="c-edu" data-label="Pendidikan">S-1 Kedokteran Gigi + Profesi Dokter Gigi</td>
+          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
+        </tr>
+        <tr>
+          <td class="c-no" data-label="No">4</td>
+          <td class="c-unit" data-label="Unit Kerja">UPTD Puskesmas Teluk Dalam</td>
+          <td data-label="Formasi Lowongan">Perekam Medis</td>
+          <td class="c-edu" data-label="Pendidikan">D-3 Rekam Medis dan Informasi Kesehatan</td>
+          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
+        </tr>
+        <tr class="grp">
+          <td class="c-no" data-label="No">5</td>
+          <td class="c-unit" data-label="Unit Kerja">UPTD Badak Baru</td>
+          <td data-label="Formasi Lowongan">Dokter Umum</td>
+          <td class="c-edu" data-label="Pendidikan">S-1 Kedokteran + Profesi Dokter</td>
+          <td data-label="Kuota"><span class="kuota-pill">2</span></td>
+        </tr>
+        <tr class="grp">
+          <td class="c-no" data-label="No">6</td>
+          <td class="c-unit" data-label="Unit Kerja">UPTD Bunga Jadi</td>
+          <td data-label="Formasi Lowongan">Apoteker</td>
+          <td class="c-edu" data-label="Pendidikan">S-1 Farmasi + Profesi Apoteker</td>
+          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
+        </tr>
+        <tr class="grp">
+          <td class="c-no" data-label="No">7</td>
+          <td class="c-unit" data-label="Unit Kerja">UPTD Handil Baru</td>
+          <td data-label="Formasi Lowongan">Dokter Umum</td>
+          <td class="c-edu" data-label="Pendidikan">S-1 Kedokteran + Profesi Dokter</td>
+          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lowongan-note">Sebelum melamar, pastikan seluruh <a href="#persyaratan">persyaratan dokumen</a> telah lengkap, kemudian kirimkan lamaran melalui <a href="#cara-daftar">jalur pendaftaran</a> email atau WhatsApp.</p>
+    <p class="lowongan-note">Lowongan <strong>Penugasan Khusus (Tugsus) Daerah 2027</strong> tersedia pada dashboard terpisah: <a href="lowongan-tugsus-2027.html">buka dashboard Tugsus Daerah 2027</a>.</p>
+  </section>
+<!-- ================= PERSYARATAN DOKUMEN ================= -->
+  <section class="section" id="persyaratan" aria-labelledby="judul-persyaratan">
+    <span class="kicker">Persyaratan Dokumen</span>
+    <h2 class="section-title" id="judul-persyaratan">Dokumen Lamaran yang Wajib Disiapkan</h2>
+    <p class="section-sub">
+      Pastikan seluruh dokumen berikut sudah lengkap sebelum lamaran dikirimkan melalui email
+      atau WhatsApp Dinas Kesehatan Kabupaten Kutai Kartanegara.
+    </p>
+
+    <ol class="req-list">
+      <li class="req-item">
+        <span class="req-num" aria-hidden="true">1</span>
+        <div class="req-body">
+          <div class="req-top"><strong>Surat lamaran pekerjaan</strong></div>
+          <p class="req-desc">Tuliskan posisi yang dilamar beserta data kontak yang dapat dihubungi.</p>
+        </div>
+        <span class="req-check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+        </span>
+      </li>
+      <li class="req-item">
+        <span class="req-num" aria-hidden="true">2</span>
+        <div class="req-body">
+          <div class="req-top"><strong>STR</strong> <span class="badge">Wajib Asli</span></div>
+          <p class="req-desc">Surat Tanda Registrasi tenaga kesehatan dalam bentuk asli (bukan fotokopi).</p>
+        </div>
+        <span class="req-check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+        </span>
+      </li>
+      <li class="req-item">
+        <span class="req-num" aria-hidden="true">3</span>
+        <div class="req-body">
+          <div class="req-top"><strong>Ijazah</strong> <span class="badge">Wajib Asli</span></div>
+          <p class="req-desc">Ijazah dalam bentuk asli (bukan fotokopi).</p>
+        </div>
+        <span class="req-check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+        </span>
+      </li>
+      <li class="req-item">
+        <span class="req-num" aria-hidden="true">4</span>
+        <div class="req-body">
+          <div class="req-top"><strong>Transkrip nilai</strong> <span class="badge">Wajib Asli</span></div>
+          <p class="req-desc">Transkrip nilai dalam bentuk asli (bukan fotokopi).</p>
+        </div>
+        <span class="req-check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+        </span>
+      </li>
+      <li class="req-item">
+        <span class="req-num" aria-hidden="true">5</span>
+        <div class="req-body">
+          <div class="req-top"><strong>KTP</strong></div>
+          <p class="req-desc">Kartu Tanda Penduduk pelamar.</p>
+        </div>
+        <span class="req-check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+        </span>
+      </li>
+      <li class="req-item">
+        <span class="req-num" aria-hidden="true">6</span>
+        <div class="req-body">
+          <div class="req-top">
+            <strong>Pas foto terbaru</strong>
+            <span class="badge badge-blue">4 &times; 6 cm</span>
+            <span class="badge badge-blue">Latar Belakang Biru</span>
+          </div>
+          <p class="req-desc">Pas foto terbaru ukuran 4 &times; 6 cm dengan latar belakang biru.</p>
+        </div>
+        <span class="req-check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+        </span>
+      </li>
+    </ol>
+
+    <div class="callout" role="note">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+      <p>
+        <strong>PENTING:</strong> Seluruh persyaratan dokumen di atas wajib dipersiapkan dan disampaikan kepada
+        <strong>Dinas Kesehatan Kabupaten Kutai Kartanegara</strong> melalui jalur pendaftaran yang tersedia
+        (email atau WhatsApp).
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= TIPS ================= -->
+  <section class="tips" aria-labelledby="judul-tips">
+    <h3 id="judul-tips">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>
+      Agar pendaftaran lebih cepat diproses
+    </h3>
+    <ul>
+      <li>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+        Sertakan nama lengkap dan posisi yang dilamar pada subjek email atau pesan WhatsApp Anda.
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+        Pastikan alamat email dan nomor WhatsApp Anda aktif agar mudah dihubungi kembali oleh petugas.
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+        Periksa kembali kelengkapan seluruh dokumen sebelum lamaran dikirimkan.
+      </li>
+    </ul>
+  </section>
+
+  </main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <div class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.2"/>
+          <path d="M12 7.4v9.2M7.4 12h9.2" stroke-width="2.4"/>
+        </svg>
+      </div>
+      <div>
+        <strong>SIREK &mdash; Sistem Rekrutmen SDM Kesehatan</strong>
+        <span>Dinas Kesehatan Kabupaten Kutai Kartanegara</span>
+      </div>
+    </div>
+    <div class="footer-contact">
+      <span class="f-label">Kontak Pendaftaran</span>
+      <a href="mailto:dinaskesehatan.kukar@gmail.com">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg>
+        dinaskesehatan.kukar@gmail.com
+      </a>
+      <a href="https://wa.me/6282130275800" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        082130275800
+      </a>
+      <a href="index.html">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7 9 7"/><path d="M5 9.5V21h14V9.5"/></svg>
+        Halaman Utama SIREK
+      </a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    &copy; 2026 SIREK &mdash; Dinas Kesehatan Kabupaten Kutai Kartanegara. Halaman pendaftaran lowongan.
+  </div>
+</footer>
+
+<!-- ================= TOMBOL CEPAT (khusus HP) ================= -->
+<nav class="mobile-cta" aria-label="Pendaftaran cepat">
+  <a class="m-email" href="mailto:dinaskesehatan.kukar@gmail.com?subject=Lamaran%20Lowongan%20SDM%20Kesehatan%20Kabupaten%20Kutai%20Kartanegara" aria-label="Kirim lamaran via email">
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg>
+    Email
+  </a>
+  <a class="m-wa" href="https://wa.me/6282130275800" target="_blank" rel="noopener" aria-label="Hubungi via WhatsApp">
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+    WhatsApp
+  </a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!--
+  Satu-satunya JavaScript pada halaman ini (inline, untuk tombol "Salin").
+  Tidak ada file .js eksternal yang diubah, ditambah, atau direferensikan.
+-->
+<script>
+(function () {
+  var toast = document.getElementById('toast');
+  var timer;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.classList.remove('show'); }, 2000);
+  }
+  function copyFallback(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy-chip'), function (btn) {
+    btn.addEventListener('click', function () {
+      var val = btn.getAttribute('data-copy');
+      function done() { showToast('Tersalin: ' + val); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(done, function () { copyFallback(val); done(); });
+      } else {
+        copyFallback(val);
+        done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

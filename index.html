@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0f766e">
-<meta name="description" content="Informasi pendaftaran lowongan SDM Kesehatan dan Penugasan Khusus (Tugsus) Daerah Kabupaten Kutai Kartanegara. Pendaftaran melalui email dinaskesehatan.kukar@gmail.com dan WhatsApp 082130275800 Dinas Kesehatan Kabupaten Kutai Kartanegara.">
+<meta name="description" content="Dashboard utama pendaftaran lowongan SDM Kesehatan Kabupaten Kutai Kartanegara: pilih dashboard formasi Tugsus Daerah 2027 atau formasi BLUD Puskesmas/RS. Pendaftaran melalui email dinaskesehatan.kukar@gmail.com dan WhatsApp 082130275800 Dinas Kesehatan Kabupaten Kutai Kartanegara.">
 <title>Pendaftaran Lowongan — SIREK | Dinas Kesehatan Kabupaten Kutai Kartanegara</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230F766E'/%3E%3Cpath d='M12 6v12M6 12h12' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <!--
@@ -12,37 +12,25 @@
 SIREK — Sistem Rekrutmen SDM Kesehatan
 Dinas Kesehatan Kabupaten Kutai Kartanegara
 ----------------------------------------------------------------------
-HALAMAN  : Pendaftaran Lowongan (revisi)
-RINGKASAN PERUBAHAN (hanya pada halaman ini, 1 file HTML):
-  1) Mekanisme pendaftaran dialihkan dari formulir online menjadi
-     langsung via EMAIL dan WHATSAPP:
-       - Email    : dinaskesehatan.kukar@gmail.com  (tombol mailto:)
-       - WhatsApp : 082130275800 (format internasional: 6282130275800,
-         tombol https://wa.me/6282130275800)
-  2) Persyaratan dokumen lamaran ditampilkan sebagai checklist rapi
-     (6 item) + penegasan kewajiban menyiapkan & menyampaikan dokumen.
-  3) Bagian Formasi (rekap 17 formasi) dan Lowongan (rincian per unit kerja,
-     data LOWONGAN.pdf) ditambahkan di bagian bawah halaman, dengan tombol
-     Formasi dan Lowongan di samping tombol Persyaratan Dokumen.
-  4) Seluruh CSS dan JavaScript berada INLINE di dalam file ini.
-     Tidak ada file .css / .js eksternal yang diubah atau ditambahkan,
-     tidak ada perubahan struktur Supabase, tidak menyentuh data
-     pelamar tersimpan, autentikasi, akun, dashboard, maupun fitur
-     SIREK lainnya. Halaman ini TIDAK mengirim data ke database mana pun.
-  5) Section "Penugasan Khusus (Tugsus) Daerah Tahun 2027" ditambahkan di
-     bagian bawah halaman (setelah tabel rincian lowongan) berisi gambaran
-     program, unit kerja penempatan, rumpun tenaga, dan tahapan seleksi;
-     rincian formasi & jadwal 2027 mengikuti pengumuman resmi Dinas
-     Kesehatan. Tombol "Tugsus Daerah 2027" ditambahkan pada tombol hero.
-
-CATATAN INTEGRASI:
-  - Gunakan file ini langsung sebagai halaman "Pendaftaran Lowongan",
-    ATAU salin blok <main>...</main> beserta <style> ke dalam template
-    SIREK yang sudah ada.
-  - Warna identitas visual diatur lewat variabel pada :root.
-  - Emblem SVG pada header/footer adalah placeholder generik — cari
-    komentar "LOGO RESMI" untuk menggantinya dengan logo resmi
-    SIREK / Dinas Kesehatan Kabupaten Kutai Kartanegara.
+HALAMAN  : DASHBOARD UTAMA Pendaftaran Lowongan (restrukturisasi)
+CATATAN  :
+  1) Dashboard utama dirapikan menjadi PINTU MASUK dengan 2 PILIHAN
+     FORMASI (section "Pilihan Formasi", 2 kartu besar):
+       - TUGSUS  -> lowongan-tugsus-2027.html    (dashboard terpisah)
+       - BLUD    -> lowongan-blud-puskesmas.html (dashboard terpisah)
+     Masing-masing tombol/kartu mengarah ke dashboard masing-masing.
+  2) Gambaran program Tugsus 2027, rekapitulasi formasi (17 formasi /
+     35 kuota), dan rincian lowongan per unit kerja (17 unit kerja)
+     dipindahkan utuh ke halaman lowongan-tugsus-2027.html.
+  3) MEKANISME PENDAFTARAN TIDAK BERUBAH — email
+     dinaskesehatan.kukar@gmail.com dan WhatsApp 082130275800 (format
+     internasional 6282130275800); TIDAK melalui formulir online.
+  4) Persyaratan dokumen (checklist 6 item) tetap tersedia di ketiga
+     halaman agar mekanisme pendaftaran konsisten.
+  5) Halaman berdiri sendiri: CSS & JavaScript INLINE, tanpa file
+     eksternal. Tidak menyentuh Supabase, data pelamar, autentikasi,
+     maupun fitur SIREK lainnya; tidak mengirim data ke database.
+  6) Untuk mengganti logo, cari komentar "LOGO RESMI".
 ======================================================================
 -->
 <style>
@@ -366,6 +354,28 @@ main{padding:0 0 60px}
 @media (max-width:760px){
   .tugsus-grid{grid-template-columns:1fr}
 }
+/* ---------- Pilihan Formasi (2 dashboard) ---------- */
+.pilih-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+.pilih-card{
+  display:flex;flex-direction:column;gap:14px;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--radius);padding:24px;
+  box-shadow:var(--shadow);text-decoration:none;color:var(--body);
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.pilih-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px -14px rgba(15,61,58,.4);border-color:var(--teal-600)}
+.pilih-top{display:flex;align-items:center;gap:14px}
+.pilih-icon{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff}
+.pilih-icon-tugsus{background:linear-gradient(135deg,var(--teal-800),var(--teal-600))}
+.pilih-icon-blud{background:linear-gradient(135deg,#11607f,#2b7fb8)}
+.pilih-kicker{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.5;min-width:0}
+.pilih-kicker strong{display:block;font-size:1.06rem;color:var(--ink);letter-spacing:.01em;text-transform:none;margin-top:2px}
+.pilih-card>p{font-size:.92rem}
+.pilih-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.pilih-stats .stat-chip{box-shadow:none;padding:6px 13px;font-size:.8rem}
+.pilih-cta{margin-top:14px;display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--teal-800);font-size:.92rem}
+.pilih-cta svg{transition:transform .18s ease}
+.pilih-card:hover .pilih-cta svg{transform:translateX(4px)}
+@media (max-width:760px){.pilih-grid{grid-template-columns:1fr}}
 @media print{
   .mobile-cta,.copy-chip,.hero-actions,.cta-arrow{display:none!important}
   body{padding-bottom:0}
@@ -399,7 +409,7 @@ main{padding:0 0 60px}
     </div>
     <div class="header-gov">
       <strong>Dinas Kesehatan Kabupaten Kutai Kartanegara</strong>
-      Jl. Cut Nyak Dien No. 33 kel. Melayu, Tenggarong, Kutai Kartanegara, Kalimantan Timur 75513
+      Jl. Tepian Sungai Mahakam, Tenggarong
     </div>
   </div>
 </header>
@@ -419,10 +429,11 @@ main{padding:0 0 60px}
     </div>
     <h1>Pendaftaran Lowongan SDM Kesehatan</h1>
     <p>
-      Kabupaten Kutai Kartanegara &mdash; pendaftaran lowongan kini <strong>dilakukan langsung melalui email
-      atau WhatsApp resmi</strong> Dinas Kesehatan Kabupaten Kutai Kartanegara. Pendaftaran tidak lagi
-      dilakukan melalui formulir online, sehingga silakan kirimkan lamaran Anda melalui salah satu
-      jalur resmi di bawah ini.
+      Kabupaten Kutai Kartanegara &mdash; tersedia <strong>dua dashboard formasi lowongan</strong>:
+      Formasi Tugsus Daerah 2027 dan Formasi BLUD Puskesmas/RS. Pilih salah satu dashboard di bawah
+      untuk membuka daftar lengkap formasinya. Pendaftaran seluruh formasi dilakukan <strong>langsung
+      melalui email atau WhatsApp resmi</strong> Dinas Kesehatan Kabupaten Kutai Kartanegara, tanpa
+      formulir online.
     </p>
     <div class="hero-actions">
       <a class="btn-hero" href="#cara-daftar">
@@ -432,18 +443,6 @@ main{padding:0 0 60px}
       <a class="btn-hero btn-hero-ghost" href="#persyaratan">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
         Persyaratan Dokumen
-      </a>
-      <a class="btn-hero btn-hero-ghost" href="#formasi">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-        Formasi
-      </a>
-      <a class="btn-hero btn-hero-ghost" href="#lowongan">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-        Lowongan
-      </a>
-      <a class="btn-hero btn-hero-ghost" href="#tugsus">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-        Tugsus Daerah 2027
       </a>
     </div>
   </div>
@@ -479,6 +478,60 @@ main{padding:0 0 60px}
     <p class="thanks">Terima kasih atas perhatian dan partisipasi Anda.</p>
   </section>
 
+  <!-- ================= PILIHAN FORMASI (2 DASHBOARD) ================= -->
+  <section class="section" id="pilihan-formasi" aria-labelledby="judul-pilihan">
+    <span class="kicker">Pilihan Formasi</span>
+    <h2 class="section-title" id="judul-pilihan">Pilih Dashboard Formasi Lowongan</h2>
+    <p class="section-sub">
+      Terdapat dua jenis formasi lowongan SDM Kesehatan Kabupaten Kutai Kartanegara. Klik salah satu
+      kartu di bawah untuk membuka dashboard masing-masing; kedua dashboard menggunakan mekanisme
+      pendaftaran yang sama, yaitu pengiriman lamaran melalui email atau WhatsApp resmi Dinas Kesehatan.
+    </p>
+    <div class="pilih-grid">
+      <a class="pilih-card" href="lowongan-tugsus-2027.html">
+        <div class="pilih-top">
+          <span class="pilih-icon pilih-icon-tugsus" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <span class="pilih-kicker">Penugasan Khusus Daerah<strong>Tugsus Daerah 2027</strong></span>
+        </div>
+        <p>
+          Lowongan Penugasan Khusus (Tugsus) Daerah Kabupaten Kutai Kartanegara Tahun 2027 &mdash;
+          penempatan di RSUD, UPTD Puskesmas, PSC 119, serta UPTD Labkesda dan Elektromedis, lengkap
+          dengan gambaran program, tahapan seleksi, dan rincian per unit kerja.
+        </p>
+        <div class="pilih-stats">
+          <span class="stat-chip"><strong>17</strong>&nbsp;Formasi</span>
+          <span class="stat-chip"><strong>35</strong>&nbsp;Kuota</span>
+          <span class="stat-chip"><strong>17</strong>&nbsp;Unit Kerja</span>
+        </div>
+        <span class="pilih-cta">Buka Dashboard Tugsus Daerah 2027
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </span>
+      </a>
+      <a class="pilih-card" href="lowongan-blud-puskesmas.html">
+        <div class="pilih-top">
+          <span class="pilih-icon pilih-icon-blud" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 7v6M9 10h6"/><path d="M9 16h6"/></svg>
+          </span>
+          <span class="pilih-kicker">Formasi BLUD<strong>BLUD Puskesmas/RS</strong></span>
+        </div>
+        <p>
+          Lowongan formasi Badan Layanan Umum Daerah (BLUD) di UPTD Puskesmas Teluk Dalam, UPTD
+          Badak Baru, UPTD Bunga Jadi, dan UPTD Handil Baru, lengkap dengan pendidikan yang
+          dipersyaratkan dan jumlah kuota lowongan.
+        </p>
+        <div class="pilih-stats">
+          <span class="stat-chip"><strong>4</strong>&nbsp;Unit Kerja</span>
+          <span class="stat-chip"><strong>4</strong>&nbsp;Jenis Formasi</span>
+          <span class="stat-chip"><strong>8</strong>&nbsp;Kuota</span>
+        </div>
+        <span class="pilih-cta">Buka Dashboard BLUD Puskesmas/RS
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </span>
+      </a>
+    </div>
+  </section>
   <!-- ================= JALUR PENDAFTARAN ================= -->
   <section class="section" id="cara-daftar" aria-labelledby="judul-cara">
     <span class="kicker">Jalur Pendaftaran Resmi</span>
@@ -642,449 +695,6 @@ main{padding:0 0 60px}
         Periksa kembali kelengkapan seluruh dokumen sebelum lamaran dikirimkan.
       </li>
     </ul>
-  </section>
-
-  <!-- ================= FORMASI ================= -->
-  <section class="section" id="formasi" aria-labelledby="judul-formasi">
-    <span class="kicker">Formasi</span>
-    <h2 class="section-title" id="judul-formasi">Rekapitulasi Formasi Lowongan</h2>
-    <p class="section-sub">Ringkasan seluruh formasi yang dibuka beserta jumlah kuota lowongannya. Rincian unit kerja dan pendidikan tersedia pada tabel rincian lowongan di bawah.</p>
-    <div class="formasi-summary">
-      <span class="stat-chip"><strong>17</strong>&nbsp;Formasi</span>
-      <span class="stat-chip"><strong>35</strong>&nbsp;Kuota Lowongan</span>
-      <span class="stat-chip"><strong>17</strong>&nbsp;Unit Kerja</span>
-    </div>
-    <div class="formasi-grid">
-        <div class="formasi-card">
-          <span class="kuota-badge">5<small>Kuota</small></span>
-          <span class="f-name">Psikolog Klinis</span>
-        </div>
-        <div class="formasi-card">
-          <span class="kuota-badge">4<small>Kuota</small></span>
-          <span class="f-name">Dokter</span>
-        </div>
-        <div class="formasi-card">
-          <span class="kuota-badge">4<small>Kuota</small></span>
-          <span class="f-name">Dokter Gigi</span>
-        </div>
-        <div class="formasi-card">
-          <span class="kuota-badge">4<small>Kuota</small></span>
-          <span class="f-name">Perawat</span>
-        </div>
-        <div class="formasi-card">
-          <span class="kuota-badge">3<small>Kuota</small></span>
-          <span class="f-name">Teknisi Elektromedis</span>
-        </div>
-        <div class="formasi-card">
-          <span class="kuota-badge">2<small>Kuota</small></span>
-          <span class="f-name">Apoteker</span>
-        </div>
-        <div class="formasi-card">
-          <span class="kuota-badge">2<small>Kuota</small></span>
-          <span class="f-name">Fisioterapis</span>
-        </div>
-        <div class="formasi-card">
-          <span class="kuota-badge">2<small>Kuota</small></span>
-          <span class="f-name">Perawat Vokasi</span>
-        </div>
-        <div class="formasi-card">
-          <span class="kuota-badge">1<small>Kuota</small></span>
-          <span class="f-name">Bidan</span>
-        </div>
-        <div class="formasi-card">
-          <span class="kuota-badge">1<small>Kuota</small></span>
-          <span class="f-name">Dokter Spesialis Anestesiologi dan Terapi Intensif</span>
-        </div>
-        <div class="formasi-card">
-          <span class="kuota-badge">1<small>Kuota</small></span>
-          <span class="f-name">Dokter Spesialis Bedah</span>
-        </div>
-        <div class="formasi-card">
-          <span class="kuota-badge">1<small>Kuota</small></span>
-          <span class="f-name">Dokter Spesialis Obstetri dan Ginekologi</span>
-        </div>
-        <div class="formasi-card">
-          <span class="kuota-badge">1<small>Kuota</small></span>
-          <span class="f-name">Dokter Spesialis Patologi Klinik</span>
-        </div>
-        <div class="formasi-card">
-          <span class="kuota-badge">1<small>Kuota</small></span>
-          <span class="f-name">Dokter Spesialis Penyakit Bedah</span>
-        </div>
-        <div class="formasi-card">
-          <span class="kuota-badge">1<small>Kuota</small></span>
-          <span class="f-name">Dokter Spesialis Radiologi</span>
-        </div>
-        <div class="formasi-card">
-          <span class="kuota-badge">1<small>Kuota</small></span>
-          <span class="f-name">Radiografer</span>
-        </div>
-        <div class="formasi-card">
-          <span class="kuota-badge">1<small>Kuota</small></span>
-          <span class="f-name">Tenaga Gizi</span>
-        </div>
-    </div>
-  </section>
-
-  <!-- ================= LOWONGAN ================= -->
-  <section class="section" id="lowongan" aria-labelledby="judul-lowongan">
-    <span class="kicker">Daftar Lowongan</span>
-    <h2 class="section-title" id="judul-lowongan">Rincian Lowongan per Unit Kerja</h2>
-    <p class="section-sub">Daftar lengkap lowongan SDM Kesehatan Kabupaten Kutai Kartanegara: unit kerja, formasi, pendidikan yang dipersyaratkan, dan jumlah kuota. Kuota menyatakan jumlah lowongan yang tersedia pada setiap formasi.</p>
-    <div class="table-scroll">
-      <table class="lowongan-table">
-        <thead>
-          <tr>
-            <th scope="col">No</th>
-            <th scope="col">Unit Kerja</th>
-            <th scope="col">Formasi Lowongan</th>
-            <th scope="col">Pendidikan</th>
-            <th scope="col">Kuota</th>
-          </tr>
-        </thead>
-        <tbody>
-        <tr>
-          <td class="c-no" data-label="No">1</td>
-          <td class="c-unit" data-label="Unit Kerja">RSUD Aji Muhammad Idris</td>
-          <td data-label="Formasi Lowongan">Dokter Spesialis Bedah</td>
-          <td class="c-edu" data-label="Pendidikan">Spesialis Bedah</td>
-          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
-        </tr>
-        <tr>
-          <td class="c-no" data-label="No">2</td>
-          <td class="c-unit" data-label="Unit Kerja">RSUD Aji Muhammad Idris</td>
-          <td data-label="Formasi Lowongan">Dokter Spesialis Obstetri dan Ginekologi</td>
-          <td class="c-edu" data-label="Pendidikan">Spesialis Obstetri dan Ginekologi</td>
-          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
-        </tr>
-        <tr>
-          <td class="c-no" data-label="No">3</td>
-          <td class="c-unit" data-label="Unit Kerja">RSUD Aji Muhammad Idris</td>
-          <td data-label="Formasi Lowongan">Dokter Spesialis Patologi Klinik</td>
-          <td class="c-edu" data-label="Pendidikan">Spesialis Patologi Klinik</td>
-          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
-        </tr>
-        <tr>
-          <td class="c-no" data-label="No">4</td>
-          <td class="c-unit" data-label="Unit Kerja">RSUD Aji Muhammad Idris</td>
-          <td data-label="Formasi Lowongan">Dokter Spesialis Radiologi</td>
-          <td class="c-edu" data-label="Pendidikan">Spesialis Radiologi</td>
-          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
-        </tr>
-        <tr>
-          <td class="c-no" data-label="No">5</td>
-          <td class="c-unit" data-label="Unit Kerja">RSUD Aji Muhammad Idris</td>
-          <td data-label="Formasi Lowongan">Dokter Spesialis Anestesiologi dan Terapi Intensif</td>
-          <td class="c-edu" data-label="Pendidikan">Spesialis Anestesiologi dan Terapi Intensif</td>
-          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
-        </tr>
-        <tr>
-          <td class="c-no" data-label="No">6</td>
-          <td class="c-unit" data-label="Unit Kerja">RSUD Aji Muhammad Idris</td>
-          <td data-label="Formasi Lowongan">Radiografer</td>
-          <td class="c-edu" data-label="Pendidikan">D-3 Teknik Radiodiagnostik</td>
-          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
-        </tr>
-        <tr class="grp">
-          <td class="c-no" data-label="No">7</td>
-          <td class="c-unit" data-label="Unit Kerja">RSUD Dayaku Raja</td>
-          <td data-label="Formasi Lowongan">Dokter Spesialis Penyakit Bedah</td>
-          <td class="c-edu" data-label="Pendidikan">Spesialis Bedah</td>
-          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
-        </tr>
-        <tr class="grp">
-          <td class="c-no" data-label="No">8</td>
-          <td class="c-unit" data-label="Unit Kerja">UPTD Labkesda dan Elektromedik</td>
-          <td data-label="Formasi Lowongan">Teknisi Elektromedis</td>
-          <td class="c-edu" data-label="Pendidikan">D-3 Teknik Elektromedis</td>
-          <td data-label="Kuota"><span class="kuota-pill">3</span></td>
-        </tr>
-        <tr class="grp">
-          <td class="c-no" data-label="No">9</td>
-          <td class="c-unit" data-label="Unit Kerja">UPTD Puskesmas Tabang</td>
-          <td data-label="Formasi Lowongan">Apoteker</td>
-          <td class="c-edu" data-label="Pendidikan">S-1 Farmasi + Profesi Apoteker</td>
-          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
-        </tr>
-        <tr>
-          <td class="c-no" data-label="No">10</td>
-          <td class="c-unit" data-label="Unit Kerja">UPTD Puskesmas Tabang</td>
-          <td data-label="Formasi Lowongan">Dokter Gigi</td>
-          <td class="c-edu" data-label="Pendidikan">S-1 Kedokteran Gigi + Profesi Dokter Gigi</td>
-          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
-        </tr>
-        <tr class="grp">
-          <td class="c-no" data-label="No">11</td>
-          <td class="c-unit" data-label="Unit Kerja">UPTD Puskesmas Ritan Baru</td>
-          <td data-label="Formasi Lowongan">Dokter</td>
-          <td class="c-edu" data-label="Pendidikan">S-1 Kedokteran + Profesi Dokter</td>
-          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
-        </tr>
-        <tr>
-          <td class="c-no" data-label="No">12</td>
-          <td class="c-unit" data-label="Unit Kerja">UPTD Puskesmas Ritan Baru</td>
-          <td data-label="Formasi Lowongan">Dokter Gigi</td>
-          <td class="c-edu" data-label="Pendidikan">S-1 Kedokteran Gigi + Profesi Dokter Gigi</td>
-          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
-        </tr>
-        <tr class="grp">
-          <td class="c-no" data-label="No">13</td>
-          <td class="c-unit" data-label="Unit Kerja">UPTD Puskesmas Muara Wis</td>
-          <td data-label="Formasi Lowongan">Dokter Gigi</td>
-          <td class="c-edu" data-label="Pendidikan">S-1 Kedokteran Gigi + Profesi Dokter Gigi</td>
-          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
-        </tr>
-        <tr class="grp">
-          <td class="c-no" data-label="No">14</td>
-          <td class="c-unit" data-label="Unit Kerja">UPTD Puskesmas Rimba Ayu</td>
-          <td data-label="Formasi Lowongan">Dokter Gigi</td>
-          <td class="c-edu" data-label="Pendidikan">S-1 Kedokteran Gigi + Profesi Dokter Gigi</td>
-          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
-        </tr>
-        <tr class="grp">
-          <td class="c-no" data-label="No">15</td>
-          <td class="c-unit" data-label="Unit Kerja">UPTD Puskesmas Separi III</td>
-          <td data-label="Formasi Lowongan">Dokter</td>
-          <td class="c-edu" data-label="Pendidikan">S-1 Kedokteran + Profesi Dokter</td>
-          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
-        </tr>
-        <tr class="grp">
-          <td class="c-no" data-label="No">16</td>
-          <td class="c-unit" data-label="Unit Kerja">UPTD Puskesmas Mangkurawang</td>
-          <td data-label="Formasi Lowongan">Psikolog Klinis</td>
-          <td class="c-edu" data-label="Pendidikan">Profesi Psikolog Klinis</td>
-          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
-        </tr>
-        <tr class="grp">
-          <td class="c-no" data-label="No">17</td>
-          <td class="c-unit" data-label="Unit Kerja">UPTD Puskesmas Rapak Mahang</td>
-          <td data-label="Formasi Lowongan">Psikolog Klinis</td>
-          <td class="c-edu" data-label="Pendidikan">Profesi Psikolog Klinis</td>
-          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
-        </tr>
-        <tr class="grp">
-          <td class="c-no" data-label="No">18</td>
-          <td class="c-unit" data-label="Unit Kerja">UPTD Puskesmas Loa Ipuh</td>
-          <td data-label="Formasi Lowongan">Fisioterapis</td>
-          <td class="c-edu" data-label="Pendidikan">Profesi Fisioterapis</td>
-          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
-        </tr>
-        <tr class="grp">
-          <td class="c-no" data-label="No">19</td>
-          <td class="c-unit" data-label="Unit Kerja">UPTD Puskesmas Kota Bangun</td>
-          <td data-label="Formasi Lowongan">Psikolog Klinis</td>
-          <td class="c-edu" data-label="Pendidikan">Profesi Psikolog Klinis</td>
-          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
-        </tr>
-        <tr class="grp">
-          <td class="c-no" data-label="No">20</td>
-          <td class="c-unit" data-label="Unit Kerja">UPTD Puskesmas Muara Badak</td>
-          <td data-label="Formasi Lowongan">Psikolog Klinis</td>
-          <td class="c-edu" data-label="Pendidikan">Profesi Psikolog Klinis</td>
-          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
-        </tr>
-        <tr class="grp">
-          <td class="c-no" data-label="No">21</td>
-          <td class="c-unit" data-label="Unit Kerja">UPTD Puskesmas Samboja</td>
-          <td data-label="Formasi Lowongan">Psikolog Klinis</td>
-          <td class="c-edu" data-label="Pendidikan">Profesi Psikolog Klinis</td>
-          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
-        </tr>
-        <tr class="grp">
-          <td class="c-no" data-label="No">22</td>
-          <td class="c-unit" data-label="Unit Kerja">UPTD Puskesmas Badak Baru</td>
-          <td data-label="Formasi Lowongan">Fisioterapis</td>
-          <td class="c-edu" data-label="Pendidikan">Profesi Fisioterapis</td>
-          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
-        </tr>
-        <tr class="grp">
-          <td class="c-no" data-label="No">23</td>
-          <td class="c-unit" data-label="Unit Kerja">UPTD Puskesmas Jonggon Jaya</td>
-          <td data-label="Formasi Lowongan">Tenaga Gizi</td>
-          <td class="c-edu" data-label="Pendidikan">D-4 Gizi dan Dietetika + Profesi Dietisien</td>
-          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
-        </tr>
-        <tr class="grp">
-          <td class="c-no" data-label="No">24</td>
-          <td class="c-unit" data-label="Unit Kerja">PSC 119 Kutai Kartanegara</td>
-          <td data-label="Formasi Lowongan">Dokter</td>
-          <td class="c-edu" data-label="Pendidikan">S-1 Kedokteran + Profesi Dokter</td>
-          <td data-label="Kuota"><span class="kuota-pill">2</span></td>
-        </tr>
-        <tr>
-          <td class="c-no" data-label="No">25</td>
-          <td class="c-unit" data-label="Unit Kerja">PSC 119 Kutai Kartanegara</td>
-          <td data-label="Formasi Lowongan">Perawat</td>
-          <td class="c-edu" data-label="Pendidikan">Profesi Ners</td>
-          <td data-label="Kuota"><span class="kuota-pill">4</span></td>
-        </tr>
-        <tr>
-          <td class="c-no" data-label="No">26</td>
-          <td class="c-unit" data-label="Unit Kerja">PSC 119 Kutai Kartanegara</td>
-          <td data-label="Formasi Lowongan">Perawat Vokasi</td>
-          <td class="c-edu" data-label="Pendidikan">D-3 Keperawatan</td>
-          <td data-label="Kuota"><span class="kuota-pill">2</span></td>
-        </tr>
-        <tr>
-          <td class="c-no" data-label="No">27</td>
-          <td class="c-unit" data-label="Unit Kerja">PSC 119 Kutai Kartanegara</td>
-          <td data-label="Formasi Lowongan">Bidan</td>
-          <td class="c-edu" data-label="Pendidikan">Profesi Bidan</td>
-          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
-        </tr>
-        <tr>
-          <td class="c-no" data-label="No">28</td>
-          <td class="c-unit" data-label="Unit Kerja">PSC 119 Kutai Kartanegara</td>
-          <td data-label="Formasi Lowongan">Apoteker</td>
-          <td class="c-edu" data-label="Pendidikan">S-1 Farmasi + Profesi Apoteker</td>
-          <td data-label="Kuota"><span class="kuota-pill">1</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="lowongan-note">Sebelum melamar, pastikan seluruh <a href="#persyaratan">persyaratan dokumen</a> telah lengkap, kemudian kirimkan lamaran melalui <a href="#cara-daftar">jalur pendaftaran</a> email atau WhatsApp.</p>
-  </section>
-
-  <!-- ================= TUGSUS DAERAH 2027 ================= -->
-  <section class="section" id="tugsus" aria-labelledby="judul-tugsus">
-    <span class="kicker">Penugasan Khusus (Tugsus) Daerah</span>
-    <h2 class="section-title" id="judul-tugsus">Lowongan Penugasan Khusus (Tugsus) Daerah Kabupaten Kutai Kartanegara Tahun 2027</h2>
-    <p class="section-sub">
-      Pemerintah Kabupaten Kutai Kartanegara melalui Dinas Kesehatan membuka kesempatan bagi tenaga medis
-      dan tenaga kesehatan untuk bergabung dalam program <strong>Penugasan Khusus (Tugsus) Daerah
-      Tahun 2027</strong>. Rekrutmen ini dilaksanakan untuk memenuhi kebutuhan SDM kesehatan daerah,
-      meningkatkan pemerataan tenaga kesehatan, serta memperkuat kualitas dan akses pelayanan
-      kesehatan bagi masyarakat Kabupaten Kutai Kartanegara.
-    </p>
-
-    <div class="formasi-summary">
-      <span class="stat-chip"><strong>2027</strong>&nbsp;Tahun Penugasan</span>
-      <span class="stat-chip"><strong>5</strong>&nbsp;Jenis Unit Penempatan</span>
-      <span class="stat-chip"><strong>Email &amp; WhatsApp</strong>&nbsp;Jalur Pendaftaran</span>
-    </div>
-
-    <div class="tugsus-grid">
-      <div class="tugsus-card">
-        <h3>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-          Unit Kerja Penempatan
-        </h3>
-        <ul>
-          <li>
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
-            <span><strong>RSUD Dayaku Raja</strong> &mdash; Kota Bangun</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
-            <span><strong>RSUD Aji Muhammad Idris</strong> &mdash; Muara Badak</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
-            <span><strong>UPTD Puskesmas</strong> di wilayah Kabupaten Kutai Kartanegara</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
-            <span><strong>PSC 119 Kutai Kartanegara</strong> &mdash; Tenggarong</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
-            <span><strong>UPTD Labkesda dan Elektromedis</strong></span>
-          </li>
-        </ul>
-        <p class="tugsus-note">Penempatan ditentukan berdasarkan formasi yang dilamar dan kebutuhan masing-masing fasilitas pelayanan kesehatan.</p>
-      </div>
-      <div class="tugsus-card">
-        <h3>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          Rumpun Tenaga yang Dibutuhkan
-        </h3>
-        <ul>
-          <li>
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
-            <span><strong>Tenaga medis</strong> &mdash; dokter umum, dokter spesialis, dan dokter gigi</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
-            <span><strong>Tenaga kesehatan profesional</strong> &mdash; perawat, bidan, apoteker, psikolog klinis, fisioterapis, tenaga gizi, dan lainnya</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
-            <span><strong>Tenaga vokasi</strong> &mdash; perawat vokasional</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
-            <span><strong>Tenaga teknis pendukung pelayanan kesehatan</strong> &mdash; teknisi elektromedis, dan lainnya</span>
-          </li>
-        </ul>
-        <p class="tugsus-note">Rincian formasi, kualifikasi pendidikan, dan jumlah kebutuhan Tahun 2027 ditetapkan melalui pengumuman resmi Dinas Kesehatan.</p>
-      </div>
-    </div>
-
-    <h3 class="tugsus-subhead">Tahapan Seleksi</h3>
-    <ol class="tugsus-steps">
-      <li>
-        <span class="step-num" aria-hidden="true">1</span>
-        <div>
-          <strong>Pendaftaran</strong>
-          <p>Kirim lamaran melalui jalur resmi email atau WhatsApp Dinas Kesehatan (lihat <a href="#cara-daftar">Cara Mendaftar</a>).</p>
-        </div>
-      </li>
-      <li>
-        <span class="step-num" aria-hidden="true">2</span>
-        <div>
-          <strong>Seleksi Administrasi</strong>
-          <p>Pemeriksaan kesesuaian identitas, kualifikasi pendidikan, dan kelengkapan berkas lamaran.</p>
-        </div>
-      </li>
-      <li>
-        <span class="step-num" aria-hidden="true">3</span>
-        <div>
-          <strong>Seleksi Kompetensi (CBT)</strong>
-          <p>Ujian berbasis komputer yang mengukur pengetahuan umum, manajemen, sosial kultural, serta kompetensi teknis sesuai profesi.</p>
-        </div>
-      </li>
-      <li>
-        <span class="step-num" aria-hidden="true">4</span>
-        <div>
-          <strong>Wawancara</strong>
-          <p>Penilaian motivasi, integritas, kemampuan komunikasi, dan kesiapan penempatan.</p>
-        </div>
-      </li>
-      <li>
-        <span class="step-num" aria-hidden="true">5</span>
-        <div>
-          <strong>Penetapan Hasil Seleksi</strong>
-          <p>Penetapan peserta yang dinyatakan lulus berdasarkan hasil seleksi dan kebutuhan formasi.</p>
-        </div>
-      </li>
-      <li>
-        <span class="step-num" aria-hidden="true">6</span>
-        <div>
-          <strong>Pemberkasan dan Penugasan</strong>
-          <p>Peserta yang dinyatakan lulus mengikuti proses pemberkasan dan penempatan sesuai ketentuan penugasan khusus.</p>
-        </div>
-      </li>
-    </ol>
-
-    <div class="callout callout-blue" role="note">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.8v.01"/></svg>
-      <p>
-        <strong>JADWAL &amp; RINCIAN FORMASI 2027:</strong> jadwal pendaftaran, rincian formasi, kualifikasi
-        pendidikan, dan jumlah kebutuhan Tugsus Daerah Tahun 2027 ditetapkan melalui pengumuman resmi
-        Dinas Kesehatan Kabupaten Kutai Kartanegara. Pantau kanal resmi
-        <a href="https://dinkes.kukarkab.go.id" target="_blank" rel="noopener">dinkes.kukarkab.go.id</a>
-        atau ajukan pertanyaan melalui <a href="#cara-daftar">jalur pendaftaran</a> email dan WhatsApp.
-      </p>
-    </div>
-
-    <div class="callout" role="note">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-      <p>
-        <strong>PENTING:</strong> Hindari segala bentuk percaloan dan pihak yang menjanjikan kelulusan dengan
-        imbalan tertentu. Seluruh informasi resmi hanya disampaikan melalui kanal resmi
-        Dinas Kesehatan Kabupaten Kutai Kartanegara.
-      </p>
-    </div>
   </section>
 </main>
 
