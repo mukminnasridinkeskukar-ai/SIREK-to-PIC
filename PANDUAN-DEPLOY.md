@@ -59,6 +59,10 @@ Masalah push yang sering terjadi:
 ## Verifikasi akhir
 
 - Buka https://sirek.sdmkdinkeskukar.org -> bagian INFORMASI PENDAFTARAN LOWONGAN tampil.
+- Gulir ke bagian bawah: rekapitulasi formasi dan tabel rincian lowongan
+  (17 unit kerja, 35 kuota) tampil dengan rapi, termasuk saat dibuka lewat HP.
+- Gulir paling bawah: section Penugasan Khusus (Tugsus) Daerah Tahun 2027
+  tampil dengan kartu penempatan, tahapan seleksi, dan catatan pengumuman resmi.
 - Klik KIRIM LAMARAN VIA EMAIL -> aplikasi email terbuka dengan tujuan
   dinaskesehatan.kukar@gmail.com sudah terisi.
 - Klik HUBUNGI VIA WHATSAPP -> WhatsApp terbuka ke 6282130275800.
