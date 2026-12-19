@@ -23,13 +23,41 @@ lengkap dengan persyaratan dokumen dan tips pendaftaran.
 
 | File | Fungsi |
 |------|--------|
-| index.html | Dashboard UTAMA pendaftaran: info pendaftaran, 2 pilihan formasi (TUGSUS & BLUD), jalur email/WhatsApp, persyaratan dokumen |
+| index.html | Dashboard UTAMA pendaftaran: info pendaftaran, 2 pilihan formasi (TUGSUS & BLUD), jalur email/WhatsApp, persyaratan dokumen, tombol pengumuman hasil seleksi |
+| pengumuman-config.js | KONFIGURASI URL dokumen pengumuman (Google Drive). Satu-satunya file yang diubah administrator untuk mengganti tautan pengumuman |
 | lowongan-tugsus-2027.html | Dashboard TUGSUS: gambaran program Tugsus Daerah 2027, 5 jenis unit penempatan, rumpun tenaga, 6 tahapan seleksi, rekap 17 formasi (35 kuota) di 17 unit kerja |
 | lowongan-blud-puskesmas.html | Dashboard BLUD: daftar formasi BLUD Puskesmas/RS (4 unit kerja, 7 baris formasi, 8 kuota; sumber: LOWONGAN UNTUK FORMASI BLUD PUSKESMAS.pdf) |
 | CNAME | Nama domain kustom GitHub Pages: sirek.sdmkdinkeskukar.org |
 | .nojekyll | Mematikan pemrosesan Jekyll agar file disajikan apa adanya |
 | README.md | Ringkasan paket (file ini) |
 | PANDUAN-DEPLOY.md | Langkah unggah ke GitHub dan pengaktifan domain |
+
+## Pengumuman hasil seleksi (Dashboard Utama)
+
+Pada Dashboard Utama (index.html), tepat di sebelah tombol **Persyaratan Dokumen**,
+tersedia dua tombol pengumuman dengan urutan:
+
+`Persyaratan Dokumen | Pengumuman Hasil Seleksi Berkas | Pengumuman Hasil Akhir`
+
+Ketika diklik, tombol membuka jendela berisi:
+
+- pratinjau dokumen PDF yang dapat dibaca langsung di browser;
+- tombol **Buka di Tab Baru** sebagai cadangan;
+- tombol **Download PDF** untuk mengunduh dokumen.
+
+Alamat dokumen **tidak** diatur di dalam HTML, melainkan pada file
+`pengumuman-config.js`:
+
+| Variabel | Dokumen |
+|----------|---------|
+| `URL_PENGUMUMAN_SELEKSI_BERKAS` | Pengumuman Hasil Seleksi Berkas |
+| `URL_PENGUMUMAN_HASIL_AKHIR` | Pengumuman Hasil Akhir |
+
+Cara mengisi: buka PDF di Google Drive -> Bagikan -> "Siapa saja yang memiliki
+link" (Pembaca) -> salin tautan -> tempel di antara tanda kutip pada variabel
+tersebut -> simpan dan unggah `pengumuman-config.js`. Selama variabel dibiarkan
+kosong (`""`), sistem menampilkan pemberitahuan "Dokumen pengumuman belum
+tersedia. Silakan periksa kembali secara berkala."
 
 ## Persyaratan dokumen lamaran (sama di ketiga halaman)
 

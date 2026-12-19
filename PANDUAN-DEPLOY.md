@@ -10,11 +10,14 @@ kemudian lanjutkan ke bagian "Aktifkan GitHub Pages + domain kustom".
    - Jika belum ada: klik New repository -> Repository name: mukminnasridinkeskukar-ai.github.io
      -> pilih Public -> Create repository.
 3. Klik Add file -> Upload files.
-4. Ekstrak zip ini di komputer, lalu seret index.html, lowongan-tugsus-2027.html,
-   lowongan-blud-puskesmas.html, CNAME, README.md, dan PANDUAN-DEPLOY.md ke area unggah.
+4. Ekstrak zip ini di komputer, lalu seret index.html, pengumuman-config.js,
+   lowongan-tugsus-2027.html, lowongan-blud-puskesmas.html, CNAME, README.md,
+   dan PANDUAN-DEPLOY.md ke area unggah.
    - Catatan: file .nojekyll (berawalan titik) tidak bisa dipilih lewat dialog unggah
      web GitHub. File ini opsional untuk situs statis seperti ini, jadi boleh dilewati.
      Jika memakai git (Opsi B), .nojekyll otomatis ikut terunggah.
+   - Wajib: pengumuman-config.js harus ikut diunggah. Tanpa file ini, tombol
+     pengumuman tetap tampil namun selalu menampilkan pemberitahuan "belum tersedia".
 5. Klik Commit changes, isi pesan commit, misal: "Dashboard 2 pilihan formasi: TUGSUS & BLUD".
 6. Tunggu 1-2 menit, lalu buka https://sirek.sdmkdinkeskukar.org
 
@@ -73,6 +76,23 @@ Masalah push yang sering terjadi:
 - Klik HUBUNGI VIA WHATSAPP -> WhatsApp terbuka ke 6282130275800.
 - Cek tampilan di HP: 2 kartu pilihan tersusun vertikal dan muncul bar tombol
   cepat Email/WhatsApp di bawah layar.
+- Pada Dashboard Utama, tiga tombol dokumen tampil berurutan:
+  Persyaratan Dokumen | Pengumuman Hasil Seleksi Berkas | Pengumuman Hasil Akhir.
+- Klik salah satu tombol pengumuman:
+  - bila URL belum diisi -> muncul pemberitahuan "Dokumen pengumuman belum
+    tersedia. Silakan periksa kembali secara berkala.";
+  - bila URL sudah diisi -> dokumen PDF tampil di jendela pratinjau dan tombol
+    Download PDF dapat digunakan.
+
+## Mengganti dokumen pengumuman
+
+1. Buka file `pengumuman-config.js` (di root repositori, satu folder dengan index.html).
+2. Isi variabel `URL_PENGUMUMAN_SELEKSI_BERKAS` dan/atau
+   `URL_PENGUMUMAN_HASIL_AKHIR` dengan tautan Google Drive yang sudah dibagikan
+   ke "Siapa saja yang memiliki link" (hak akses Pembaca).
+3. Commit dan tunggu 1-2 menit (GitHub Pages), lalu muat ulang halaman.
+   Bila perubahan belum terlihat, tunggu maksimal 10 menit atau muat ulang
+   dengan Ctrl+F5.
 
 ## Jika masih 404
 

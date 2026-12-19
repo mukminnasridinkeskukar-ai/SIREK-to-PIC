@@ -31,6 +31,12 @@ CATATAN  :
      eksternal. Tidak menyentuh Supabase, data pelamar, autentikasi,
      maupun fitur SIREK lainnya; tidak mengirim data ke database.
   6) Untuk mengganti logo, cari komentar "LOGO RESMI".
+  7) PENGUMUMAN HASIL SELEKSI: dua tombol baru di Dashboard Utama
+     ("Pengumuman Hasil Seleksi Berkas" dan "Pengumuman Hasil Akhir")
+     membuka jendela pratinjau PDF beserta tombol Download. Alamat dokumen
+     TIDAK diatur di halaman ini, melainkan pada file terpisah
+     "pengumuman-config.js". Fitur ini tidak menyentuh login, data pelamar,
+     pendaftaran, maupun dashboard formasi lainnya.
 ======================================================================
 -->
 <style>
@@ -296,6 +302,66 @@ main{padding:0 0 60px}
 /* ---------- Formasi & Lowongan ---------- */
 .btn-hero-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);box-shadow:none}
 .btn-hero-ghost:hover{background:rgba(255,255,255,.22)}
+
+/* ---------- Tombol akses dokumen & pengumuman (Dashboard Utama) ---------- */
+.hero-doc-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero-actions .btn-hero{line-height:1.35}
+.hero-actions button.btn-hero{font-family:inherit;cursor:pointer;text-align:left}
+
+/* ---------- Jendela pratinjau pengumuman (PDF) ---------- */
+.pg-modal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:18px}
+.pg-modal[hidden]{display:none}
+.pg-modal [hidden]{display:none!important}
+html.pg-lock,html.pg-lock body{overflow:hidden}
+.pg-backdrop{position:absolute;inset:0;background:rgba(8,32,30,.66);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.pg-dialog{
+  position:relative;z-index:1;display:flex;flex-direction:column;
+  width:100%;max-width:920px;max-height:calc(100vh - 36px);
+  background:#fff;border-radius:18px;overflow:hidden;
+  box-shadow:0 34px 80px -24px rgba(0,0,0,.6);
+}
+.pg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:18px 20px 15px;border-bottom:1px solid var(--line);flex-shrink:0}
+.pg-kicker{display:block;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-700)}
+.pg-title{margin-top:3px;font-size:1.06rem;line-height:1.35;color:var(--ink)}
+.pg-close{
+  flex-shrink:0;width:38px;height:38px;border-radius:10px;cursor:pointer;
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.pg-close:hover{background:var(--teal-50);border-color:var(--teal-600);color:var(--teal-800)}
+.pg-body{position:relative;flex:1 1 auto;min-height:0;background:#e9f0ef}
+.pg-frame{display:block;width:100%;height:min(68vh,600px);height:min(68dvh,600px);border:0;background:#fff}
+.pg-empty{display:flex;flex-direction:column;align-items:center;gap:14px;padding:48px 26px;text-align:center}
+.pg-empty svg{color:var(--teal-600)}
+.pg-empty p{max-width:460px;color:var(--body);font-size:.98rem;line-height:1.6}
+.pg-empty strong{display:block;font-size:1.02rem;color:var(--ink);margin-bottom:4px}
+.pg-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--line);background:#fff;flex-shrink:0}
+.pg-hint{font-size:.8rem;color:var(--muted);max-width:440px;line-height:1.5}
+.pg-actions{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.pg-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:11px;font-size:.9rem;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s ease,background .15s ease,border-color .15s ease}
+.pg-btn:hover{transform:translateY(-1px)}
+.pg-btn-open{background:#fff;border-color:var(--line);color:var(--teal-800)}
+.pg-btn-open:hover{background:var(--teal-50);border-color:var(--teal-600)}
+.pg-btn-download{background:linear-gradient(135deg,var(--teal-800),var(--teal-600));color:#fff;box-shadow:0 6px 16px -8px rgba(13,148,136,.7)}
+@media (max-width:760px){
+  .pg-modal{padding:0;align-items:flex-end}
+  .pg-dialog{max-height:92vh;max-height:92dvh;border-radius:16px 16px 0 0}
+  .pg-frame{height:56vh;height:56dvh}
+  .pg-head{padding:15px 16px 12px}
+  .pg-foot{padding:12px 14px}
+  .pg-actions{width:100%;margin-left:0}
+  .pg-actions .pg-btn{flex:1 1 0;padding:12px 10px}
+}
+@media (max-width:880px){
+  .hero-doc-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .hero-doc-actions .btn-hero:last-child{grid-column:1 / -1}
+}
+@media (max-width:760px){
+  .hero-actions{flex-direction:column;align-items:stretch;gap:10px}
+  .hero-doc-actions{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+  .hero-actions .btn-hero{justify-content:center;padding:12px 14px;font-size:.9rem}
+}
 .formasi-summary{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .stat-chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:.85rem;font-weight:600;color:var(--muted);box-shadow:var(--shadow)}
 .stat-chip strong{font-size:1.05rem;color:var(--teal-800);font-weight:800}
@@ -377,7 +443,7 @@ main{padding:0 0 60px}
 .pilih-card:hover .pilih-cta svg{transform:translateX(4px)}
 @media (max-width:760px){.pilih-grid{grid-template-columns:1fr}}
 @media print{
-  .mobile-cta,.copy-chip,.hero-actions,.cta-arrow{display:none!important}
+  .mobile-cta,.copy-chip,.hero-actions,.cta-arrow,.pg-modal{display:none!important}
   body{padding-bottom:0}
   .toast{display:none}
   .site-footer{background:#fff;color:#333}
@@ -440,10 +506,20 @@ main{padding:0 0 60px}
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
         Lihat Cara Mendaftar
       </a>
-      <a class="btn-hero btn-hero-ghost" href="#persyaratan">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-        Persyaratan Dokumen
-      </a>
+      <div class="hero-doc-actions" role="group" aria-label="Akses dokumen dan pengumuman">
+        <a class="btn-hero btn-hero-ghost" href="#persyaratan">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          Persyaratan Dokumen
+        </a>
+        <button type="button" class="btn-hero btn-hero-ghost" data-pengumuman="URL_PENGUMUMAN_SELEKSI_BERKAS" data-judul="Pengumuman Hasil Seleksi Berkas" aria-haspopup="dialog" aria-controls="pgModal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
+          Pengumuman Hasil Seleksi Berkas
+        </button>
+        <button type="button" class="btn-hero btn-hero-ghost" data-pengumuman="URL_PENGUMUMAN_HASIL_AKHIR" data-judul="Pengumuman Hasil Akhir" aria-haspopup="dialog" aria-controls="pgModal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>
+          Pengumuman Hasil Akhir
+        </button>
+      </div>
     </div>
   </div>
 </section>
@@ -742,12 +818,55 @@ main{padding:0 0 60px}
   </a>
 </nav>
 
+<!-- ================= JENDELA PENGUMUMAN: PREVIEW & UNDUH PDF ================= -->
+<div class="pg-modal" id="pgModal" hidden>
+  <div class="pg-backdrop" data-pg-close></div>
+  <div class="pg-dialog" role="dialog" aria-modal="true" aria-labelledby="pgTitle" aria-describedby="pgHint">
+    <div class="pg-head">
+      <div>
+        <span class="pg-kicker">Pengumuman Resmi</span>
+        <h3 class="pg-title" id="pgTitle">Pengumuman</h3>
+      </div>
+      <button type="button" class="pg-close" data-pg-close aria-label="Tutup jendela pengumuman">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="pg-body">
+      <iframe class="pg-frame" id="pgFrame" title="Pratinjau dokumen pengumuman" src="about:blank" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="pg-empty" id="pgEmpty" hidden>
+        <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h3"/></svg>
+        <p>
+          <strong id="pgEmptyTitle">Dokumen belum tersedia</strong>
+          <span id="pgEmptyText">Dokumen pengumuman belum tersedia. Silakan periksa kembali secara berkala.</span>
+        </p>
+      </div>
+    </div>
+    <div class="pg-foot" id="pgFoot">
+      <p class="pg-hint" id="pgHint">Dokumen dapat dibaca langsung di browser. Jika pratinjau tidak tampil, gunakan tombol &ldquo;Buka di Tab Baru&rdquo;.</p>
+      <div class="pg-actions" id="pgActions">
+        <a class="pg-btn pg-btn-open" id="pgOpen" href="#" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+          Buka di Tab Baru
+        </a>
+        <a class="pg-btn pg-btn-download" id="pgDownload" href="#" download>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+          Download PDF
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!--
-  Satu-satunya JavaScript pada halaman ini (inline, untuk tombol "Salin").
-  Tidak ada file .js eksternal yang diubah, ditambah, atau direferensikan.
+  JavaScript halaman ini (inline):
+  1) Blok "Salin" untuk tombol email/WhatsApp (tetap seperti semula).
+  2) Blok "Pengumuman" untuk pratinjau & unduh PDF. Alamat dokumen dibaca
+     dari file terpisah "pengumuman-config.js" (satu file konfigurasi), sehingga
+     administrator cukup mengubah file tersebut tanpa menyentuh halaman ini.
 -->
+<script src="pengumuman-config.js"></script>
 <script>
 (function () {
   var toast = document.getElementById('toast');
@@ -780,6 +899,153 @@ main{padding:0 0 60px}
         done();
       }
     });
+  });
+})();
+</script>
+
+<script>
+/* ==========================================================================
+   PENGUMUMAN HASIL SELEKSI — pratinjau & unduh dokumen PDF
+   Membaca window.SIREK_PENGUMUMAN_CONFIG dari "pengumuman-config.js".
+   Tidak menyentuh fitur lain SIREK (login, data pelamar, pendaftaran, dll.).
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var config = window.SIREK_PENGUMUMAN_CONFIG || {};
+  var modal = document.getElementById('pgModal');
+  if (!modal) { return; }
+
+  var frame = document.getElementById('pgFrame');
+  var emptyBox = document.getElementById('pgEmpty');
+  var emptyText = document.getElementById('pgEmptyText');
+  var titleEl = document.getElementById('pgTitle');
+  var openLink = document.getElementById('pgOpen');
+  var downloadLink = document.getElementById('pgDownload');
+  var actions = document.getElementById('pgActions');
+  var hint = document.getElementById('pgHint');
+  var foot = document.getElementById('pgFoot');
+  var lastFocus = null;
+  var isOpen = false;
+
+  function message(key, fallback) {
+    var value = config[key];
+    return (typeof value === 'string' && value.trim()) ? value.trim() : fallback;
+  }
+
+  /* Mengenali berbagai format tautan Google Drive lalu mengambil ID file-nya. */
+  function driveFileId(url) {
+    var patterns = [
+      /\/file\/d\/([a-zA-Z0-9_-]{10,})/,
+      /\/document\/d\/([a-zA-Z0-9_-]{10,})/,
+      /\/spreadsheets\/d\/([a-zA-Z0-9_-]{10,})/,
+      /\/presentation\/d\/([a-zA-Z0-9_-]{10,})/,
+      /[?&]id=([a-zA-Z0-9_-]{10,})/,
+      /\/d\/([a-zA-Z0-9_-]{10,})/
+    ];
+    for (var i = 0; i < patterns.length; i += 1) {
+      var match = url.match(patterns[i]);
+      if (match) { return match[1]; }
+    }
+    return null;
+  }
+
+  function documentLinks(url) {
+    var id = driveFileId(url);
+    if (id) {
+      return {
+        preview: 'https://drive.google.com/file/d/' + id + '/preview',
+        open: 'https://drive.google.com/file/d/' + id + '/preview',
+        download: 'https://drive.google.com/uc?export=download&id=' + id
+      };
+    }
+    return { preview: url, open: url, download: url };
+  }
+
+  function showNotice(text) {
+    frame.hidden = true;
+    emptyBox.hidden = false;
+    emptyText.textContent = text;
+    actions.hidden = true;
+    hint.hidden = true;
+    foot.hidden = true;
+  }
+
+  function showDocument(url, title) {
+    var links = documentLinks(url);
+    emptyBox.hidden = true;
+    frame.hidden = false;
+    frame.title = 'Pratinjau ' + title;
+    frame.src = links.preview;
+    openLink.href = links.open;
+    downloadLink.href = links.download;
+    actions.hidden = false;
+    hint.hidden = false;
+    foot.hidden = false;
+  }
+
+  function openModal(button) {
+    var key = button.getAttribute('data-pengumuman');
+    var title = button.getAttribute('data-judul') || 'Pengumuman';
+    var url = (typeof config[key] === 'string') ? config[key].trim() : '';
+
+    lastFocus = button;
+    titleEl.textContent = title;
+    modal.hidden = false;
+    document.documentElement.classList.add('pg-lock');
+    isOpen = true;
+
+    if (!url) {
+      showNotice(message('PESAN_BELUM_TERSEDIA',
+        'Dokumen pengumuman belum tersedia. Silakan periksa kembali secara berkala.'));
+    } else if (!/^https?:\/\//i.test(url)) {
+      showNotice(message('PESAN_URL_TIDAK_VALID',
+        'Tautan dokumen pengumuman belum diatur dengan benar. Silakan hubungi administrator SIREK.'));
+    } else {
+      showDocument(url, title);
+    }
+
+    var closeButton = modal.querySelector('.pg-close');
+    if (closeButton) { closeButton.focus(); }
+  }
+
+  function closeModal() {
+    if (!isOpen) { return; }
+    isOpen = false;
+    modal.hidden = true;
+    document.documentElement.classList.remove('pg-lock');
+    frame.src = 'about:blank';
+    openLink.href = '#';
+    downloadLink.href = '#';
+    if (lastFocus) { lastFocus.focus(); lastFocus = null; }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pengumuman]'), function (button) {
+    button.addEventListener('click', function () { openModal(button); });
+  });
+
+  Array.prototype.forEach.call(modal.querySelectorAll('[data-pg-close]'), function (element) {
+    element.addEventListener('click', closeModal);
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (!isOpen) { return; }
+    if (event.key === 'Escape' || event.keyCode === 27) {
+      closeModal();
+      return;
+    }
+    if (event.key !== 'Tab') { return; }
+    var focusables = modal.querySelectorAll('a[href], button:not([disabled]), iframe');
+    if (!focusables.length) { return; }
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   });
 })();
 </script>
