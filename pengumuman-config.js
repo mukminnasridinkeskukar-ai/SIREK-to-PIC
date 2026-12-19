@@ -36,7 +36,7 @@ window.SIREK_PENGUMUMAN_CONFIG = {
      Contoh pengisian:
      URL_PENGUMUMAN_SELEKSI_BERKAS: "https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz/view?usp=sharing",
      ------------------------------------------------------------------------ */
-  URL_PENGUMUMAN_SELEKSI_BERKAS: "https://drive.google.com/file/d/1apJQyF9-bELalBgp5aaOuDeFWU4ULs0x/view?usp=sharing",
+  URL_PENGUMUMAN_SELEKSI_BERKAS: "https://drive.google.com/file/d/1apJQyF9-bELalBgp5aaOuDeFWU4ULs0x/preview",
 
   /* ------------------------------------------------------------------------
      2) PENGUMUMAN HASIL AKHIR
